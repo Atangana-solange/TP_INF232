@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ScreenKids</title>
+</head>
+
+<body>
+
+<h1>ScreenKids</h1>
+
+<form id="form">
+
+<input type="number" placeholder="Age" id="age" required>
+
+<select id="sexe">
+<option>Garçon</option>
+<option>Fille</option>
+</select>
+
+<input type="number" placeholder="Temps semaine" id="temps_semaine">
+
+<input type="number" placeholder="Temps weekend" id="temps_weekend">
+
+<select id="programme">
+<option>Dessins animés</option>
+<option>Films</option>
+<option>Educatif</option>
+</select>
+
+<button type="submit">Envoyer</button>
+
+</form>
+
+<script>
+
+document.getElementById('form').addEventListener('submit', async (e)=>{
+
+ e.preventDefault()
+
+ const data = {
+ age: document.getElementById('age').value,
+ sexe: document.getElementById('sexe').value,
+ temps_semaine: document.getElementById('temps_semaine').value,
+ temps_weekend: document.getElementById('temps_weekend').value,
+ programme: document.getElementById('programme').value
+ }
+
+ await fetch('http://localhost:3000/collecte',{
+ method:'POST',
+ headers:{
+ 'Content-Type':'application/json'
+ },
+ body:JSON.stringify(data)
+
+ })
+
+ alert("Envoyé")
+
+})
+
+</script>
+
+</body>
+</html>
